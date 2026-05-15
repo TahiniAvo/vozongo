@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+exports/
+donnees/vozongo.sqlite
+*.sqlite
+*.sqlite3
