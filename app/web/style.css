@@ -1,0 +1,182 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #12355b;
+    color: white;
+    padding: 22px 36px;
+}
+
+.entete h1 {
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.entete p {
+    margin: 6px 0 0 0;
+}
+
+.badge {
+    background: #e0f2fe;
+    color: #12355b;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+.conteneur {
+    padding: 24px 36px;
+}
+
+.alerte {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.carte {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.carte.grande {
+    grid-column: span 1;
+}
+
+h2 {
+    margin-top: 0;
+    color: #12355b;
+}
+
+h3 {
+    margin-top: 24px;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button.secondaire {
+    background: #475569;
+}
+
+button.secondaire:hover {
+    background: #334155;
+}
+
+.details-patient,
+.resultat,
+#listeNeurologues,
+#rapportTexte {
+    margin-top: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.resultat.urgent {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.resultat.modere {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.resultat.stable {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.neurologue {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 0;
+}
+
+.neurologue:last-child {
+    border-bottom: none;
+}
+
+pre {
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+}
+
+@media print {
+    .entete,
+    .alerte,
+    .carte:not(.grande),
+    button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .grille {
+        display: block;
+    }
+
+    .carte {
+        box-shadow: none;
+        border: none;
+    }
+}
+
+@media (max-width: 850px) {
+    .grille {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vozongo 2035 - Triage neurologique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="entete">
+        <div>
+            <h1>VOZONGO 2035</h1>
+            <p>Système d'aide au triage neurologique en zone rurale</p>
+        </div>
+        <span class="badge">Prototype local</span>
+    </header>
+
+    <main class="conteneur">
+        <section class="alerte">
+            <strong>Avertissement :</strong>
+            Vozongo est un outil d'aide au triage. Il ne remplace pas un diagnostic médical.
+        </section>
+
+        <section class="grille">
+            <article class="carte">
+                <h2>1. Patient</h2>
+
+                <label for="patient">Patient de démonstration</label>
+                <select id="patient"></select>
+
+                <div class="details-patient" id="detailsPatient"></div>
+
+                <h3>Ajouter un patient simple</h3>
+
+                <label for="nomPatient">Nom</label>
+                <input id="nomPatient" type="text" placeholder="Ex : RABE Clara">
+
+                <label for="villePatient">Localisation</label>
+                <input id="villePatient" type="text" placeholder="Ex : Fenerive-Est">
+
+                <label for="contactPatient">Contact</label>
+                <input id="contactPatient" type="text" placeholder="Ex : 034 00 000 00">
+
+                <button id="boutonAjouterPatient" class="secondaire">
+                    Ajouter patient
+                </button>
+            </article>
+
+            <article class="carte">
+                <h2>2. Analyse EEG synthétique</h2>
+
+                <label for="profilEeg">Profil EEG</label>
+                <select id="profilEeg">
+                    <option value="stable">Stable</option>
+                    <option value="modere">Modéré</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+
+                <button id="boutonAnalyser">
+                    Lancer l'analyse
+                </button>
+
+                <div class="resultat" id="resultatAnalyse">
+                    Aucun résultat pour le moment.
+                </div>
+            </article>
+
+            <article class="carte grande">
+                <h2>3. Neurologues suggérés</h2>
+                <div id="listeNeurologues">
+                    Les neurologues s'affichent seulement pour les cas urgents ou modérés.
+                </div>
+            </article>
+
+            <article class="carte grande">
+                <h2>4. Rapport exportable</h2>
+                <p>
+                    Ce prototype prépare un résumé imprimable directement depuis le navigateur.
+                    Le vrai PDF Python existe déjà dans le module <code>exporter_pdf()</code>.
+                </p>
+
+                <button id="boutonImprimer" class="secondaire">
+                    Imprimer / enregistrer en PDF
+                </button>
+
+                <pre id="rapportTexte">Aucun rapport généré.</pre>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
