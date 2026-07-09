@@ -1,0 +1,111 @@
+﻿{% extends "base.html" %}
+
+{% block titre %}Soignant - Vozongo 2035{% endblock %}
+{% block sous_titre %}Espace soignant : patients, EEG, triage{% endblock %}
+
+{% block contenu %}
+<section class="grille-tableau">
+    <article class="carte">
+        <h2>Nouvelle analyse EEG</h2>
+        <p class="note">
+            Ce formulaire appelle le vrai pipeline Python :
+            patient → EEG synthétique → Segment Tree → triage → Dijkstra → SQLite → PDF.
+        </p>
+
+        <form method="post" action="{{ url_for('analyser_soignant') }}">
+            <label for="profil">Profil de démonstration</label>
+            <select id="profil" name="profil">
+                <option value="stable">Patient stable</option>
+                <option value="modere">Patient modéré</option>
+                <option value="urgent" selected>Patient urgent</option>
+            </select>
+
+            <button type="submit">Lancer l'analyse EEG</button>
+        </form>
+    </article>
+
+    <article class="carte">
+        <h2>Résumé local</h2>
+        <div class="cartes-statistiques">
+            <div><strong>{{ statistiques.total_patients }}</strong><span>Patients</span></div>
+            <div><strong>{{ statistiques.total_analyses }}</strong><span>Analyses</span></div>
+            <div><strong>{{ statistiques.total_urgents }}</strong><span>Urgents</span></div>
+            <div><strong>{{ statistiques.total_moderes }}</strong><span>Modérés</span></div>
+        </div>
+    </article>
+</section>
+
+{% if resultat %}
+<section class="carte carte-resultat">
+    <h2>Résultat EEG</h2>
+
+    <div class="resultat-grille">
+        <div>
+            <p><strong>Patient :</strong> {{ resultat.patient.nom }}</p>
+            <p><strong>Localisation :</strong> {{ resultat.patient.localisation }}</p>
+            <p><strong>Profil analysé :</strong> {{ resultat.profil }}</p>
+            <p><strong>Score :</strong> {{ "%.2f"|format(resultat.score) }} / 100</p>
+            <p>
+                <strong>Catégorie :</strong>
+                <span class="badge {{ resultat.categorie|lower }}">{{ resultat.categorie }}</span>
+            </p>
+            <p><strong>Recommandation :</strong> {{ resultat.recommandation }}</p>
+        </div>
+
+        <div>
+            <p><strong>Dossier SQLite :</strong> {{ resultat.dossier_id }}</p>
+            <p><strong>Analyse SQLite :</strong> {{ resultat.analyse_id }}</p>
+            <p><strong>Historique :</strong> {{ resultat.historique|length }} analyse(s)</p>
+            <p><strong>PDF généré :</strong> {{ resultat.chemin_pdf }}</p>
+        </div>
+    </div>
+
+    {% if resultat.neurologues %}
+        <h3>Neurologues suggérés</h3>
+        <div class="liste-neurologues">
+            {% for neurologue in resultat.neurologues %}
+                <div class="carte-neurologue">
+                    <strong>{{ neurologue.nom }}</strong>
+                    <span>{{ neurologue.ville }} — {{ neurologue.distance_km }} km</span>
+                    <span>{{ neurologue.contact }}</span>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="note">Liste calculée par Dijkstra selon la distance.</p>
+    {% else %}
+        <p class="note">Aucun neurologue suggéré pour un patient stable.</p>
+    {% endif %}
+</section>
+{% endif %}
+
+<section class="carte">
+    <h2>Dernières analyses individuelles</h2>
+
+    {% if statistiques.dernieres_analyses %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Localisation</th>
+                    <th>Score</th>
+                    <th>Catégorie</th>
+                    <th>Recommandation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for analyse in statistiques.dernieres_analyses %}
+                    <tr>
+                        <td>{{ analyse.patient }}</td>
+                        <td>{{ analyse.localisation }}</td>
+                        <td>{{ "%.2f"|format(analyse.score) }}</td>
+                        <td><span class="badge {{ analyse.categorie|lower }}">{{ analyse.categorie }}</span></td>
+                        <td>{{ analyse.recommandation }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune analyse enregistrée pour le moment.</p>
+    {% endif %}
+</section>
+{% endblock %}

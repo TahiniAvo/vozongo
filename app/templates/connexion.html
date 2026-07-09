@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - Vozongo 2035</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body class="page-connexion">
+    <main class="carte-connexion">
+        <h1>VOZONGO 2035</h1>
+        <p class="sous-titre">Connexion sécurisée par rôle</p>
+
+        {% if erreur %}
+            <div class="alerte-erreur">{{ erreur }}</div>
+        {% endif %}
+
+        <form method="post">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="soignant@vozongo.local">
+
+            <label for="mot_de_passe">Mot de passe</label>
+            <input id="mot_de_passe" name="mot_de_passe" type="password" required placeholder="1234">
+
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <section class="comptes-demo">
+            <h2>Comptes de démonstration</h2>
+            <p>Soignant : soignant@vozongo.local / 1234</p>
+            <p>Coordinateur : coordinateur@vozongo.local / 1234</p>
+            <p>Admin : admin@vozongo.local / 1234</p>
+        </section>
+    </main>
+</body>
+</html>

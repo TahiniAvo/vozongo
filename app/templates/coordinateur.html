@@ -1,0 +1,50 @@
+﻿{% extends "base.html" %}
+
+{% block titre %}Coordinateur - Vozongo 2035{% endblock %}
+{% block sous_titre %}Espace coordinateur régional : statistiques anonymes{% endblock %}
+
+{% block contenu %}
+<section class="carte">
+    <h2>Statistiques régionales anonymisées</h2>
+    <p class="note">
+        Cet espace ne montre aucun nom, contact, adresse ou note clinique individuelle.
+        Il contient uniquement des statistiques agrégées.
+    </p>
+
+    <a class="bouton-lien" href="{{ url_for('exporter_statistiques_coordinateur') }}">
+        Exporter les statistiques CSV
+    </a>
+
+    <div class="cartes-statistiques espace-haut">
+        <div><strong>{{ statistiques.total_analyses }}</strong><span>Total analyses</span></div>
+        <div><strong>{{ statistiques.total_urgents }}</strong><span>Urgents</span></div>
+        <div><strong>{{ statistiques.total_moderes }}</strong><span>Modérés</span></div>
+        <div><strong>{{ statistiques.total_stables }}</strong><span>Stables</span></div>
+    </div>
+</section>
+
+<section class="carte">
+    <h2>Répartition par localisation</h2>
+
+    {% if statistiques.repartition %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Localisation</th>
+                    <th>Nombre d'analyses</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ligne in statistiques.repartition %}
+                    <tr>
+                        <td>{{ ligne.localisation }}</td>
+                        <td>{{ ligne.total }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune statistique disponible.</p>
+    {% endif %}
+</section>
+{% endblock %}

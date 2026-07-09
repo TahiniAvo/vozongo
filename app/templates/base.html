@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titre %}Vozongo 2035{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+    <header class="entete-role">
+        <div>
+            <h1>VOZONGO 2035</h1>
+            <p>{% block sous_titre %}Application locale{% endblock %}</p>
+        </div>
+
+        <nav class="navigation-role">
+            <span>{{ utilisateur.nom }} — {{ utilisateur.role }}</span>
+            <a href="{{ url_for('deconnexion') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main class="conteneur-role">
+        {% block contenu %}{% endblock %}
+    </main>
+</body>
+</html>

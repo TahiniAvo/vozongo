@@ -1,0 +1,71 @@
+﻿{% extends "base.html" %}
+
+{% block titre %}Admin - Vozongo 2035{% endblock %}
+{% block sous_titre %}Espace administrateur système : configuration et synchronisation{% endblock %}
+
+{% block contenu %}
+<section class="grille-tableau">
+    <article class="carte">
+        <h2>Configuration du centre</h2>
+        <ul class="liste-admin">
+            <li><strong>Centre :</strong> {{ informations.centre }}</li>
+            <li><strong>Rayon neurologues :</strong> {{ informations.rayon_km }} km</li>
+            <li><strong>Base SQLite :</strong> {{ informations.chemin_base }}</li>
+        </ul>
+    </article>
+
+    <article class="carte">
+        <h2>Synchronisation</h2>
+
+        {% if message_sync %}
+            <div class="message-succes">{{ message_sync }}</div>
+        {% endif %}
+
+        <ul class="liste-admin">
+            <li><strong>Dernière synchronisation :</strong> {{ informations.derniere_synchronisation }}</li>
+            <li><strong>État :</strong>
+                {% if informations.sync_obsolete %}
+                    <span class="badge alerte">À synchroniser</span>
+                {% else %}
+                    <span class="badge stable">À jour</span>
+                {% endif %}
+            </li>
+            <li><strong>Neurologues connus :</strong> {{ informations.neurologues_connus }}</li>
+        </ul>
+
+        <form method="post" action="{{ url_for('synchroniser_admin') }}">
+            <button type="submit">Tester la synchronisation locale</button>
+        </form>
+
+        <p class="note">
+            Cette action appelle le module backend de synchronisation simulée.
+            Les données envoyées sont anonymisées : catégories uniquement.
+        </p>
+    </article>
+</section>
+
+<section class="carte">
+    <h2>Statistiques envoyées au serveur central simulé</h2>
+
+    {% if informations.statistiques_envoyees %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Catégorie</th>
+                    <th>Total envoyé</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for categorie, total in informations.statistiques_envoyees.items() %}
+                    <tr>
+                        <td>{{ categorie }}</td>
+                        <td>{{ total }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune statistique synchronisée pour le moment.</p>
+    {% endif %}
+</section>
+{% endblock %}
