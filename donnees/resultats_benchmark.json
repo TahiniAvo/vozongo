@@ -1,0 +1,98 @@
+[
+    {
+        "composant": "Segment Tree - pics EEG",
+        "baseline": {
+            "nom": "Scan naif par fenetre",
+            "temps_moyen_ms": 0.6605,
+            "memoire_pic_kio": 3.0
+        },
+        "optimise": {
+            "nom": "SegmentTree query_max",
+            "temps_moyen_ms": 12.7217,
+            "memoire_pic_kio": 126.2812
+        },
+        "complexite_baseline": "O(k * w)",
+        "complexite_optimisee": "O(n + k log n)",
+        "gain_vitesse": 0.05
+    },
+    {
+        "composant": "Binary Heap - triage",
+        "baseline": {
+            "nom": "Tri repete de la file",
+            "temps_moyen_ms": 46.699,
+            "memoire_pic_kio": 21.4688
+        },
+        "optimise": {
+            "nom": "TriageHeap",
+            "temps_moyen_ms": 5.9961,
+            "memoire_pic_kio": 274.6953
+        },
+        "complexite_baseline": "O(n² log n)",
+        "complexite_optimisee": "O(n log n)",
+        "gain_vitesse": 7.79
+    },
+    {
+        "composant": "Dijkstra - neurologues",
+        "baseline": {
+            "nom": "Relaxation naive",
+            "temps_moyen_ms": 0.1879,
+            "memoire_pic_kio": 0.5703
+        },
+        "optimise": {
+            "nom": "Dijkstra avec file de priorite",
+            "temps_moyen_ms": 0.0479,
+            "memoire_pic_kio": 0.7344
+        },
+        "complexite_baseline": "O(V * E)",
+        "complexite_optimisee": "O((V + E) log V)",
+        "gain_vitesse": 3.92
+    },
+    {
+        "composant": "Trie - recherche prefixe",
+        "baseline": {
+            "nom": "Scan lineaire startswith",
+            "temps_moyen_ms": 2.3361,
+            "memoire_pic_kio": 15.8857
+        },
+        "optimise": {
+            "nom": "Trie rechercher_prefixe",
+            "temps_moyen_ms": 39.8515,
+            "memoire_pic_kio": 1105.7217
+        },
+        "complexite_baseline": "O(n * m)",
+        "complexite_optimisee": "O(p + r)",
+        "gain_vitesse": 0.06
+    },
+    {
+        "composant": "Hash Table - acces dossier",
+        "baseline": {
+            "nom": "Recherche lineaire",
+            "temps_moyen_ms": 188.4866,
+            "memoire_pic_kio": 9.75
+        },
+        "optimise": {
+            "nom": "TableHachage",
+            "temps_moyen_ms": 1.468,
+            "memoire_pic_kio": 432.3828
+        },
+        "complexite_baseline": "O(n)",
+        "complexite_optimisee": "O(1) moyen",
+        "gain_vitesse": 128.4
+    },
+    {
+        "composant": "Boyer-Moore - recherche texte",
+        "baseline": {
+            "nom": "Recherche naive",
+            "temps_moyen_ms": 257.7861,
+            "memoire_pic_kio": 47.332
+        },
+        "optimise": {
+            "nom": "Boyer-Moore",
+            "temps_moyen_ms": 52.8517,
+            "memoire_pic_kio": 47.4844
+        },
+        "complexite_baseline": "O(n * m)",
+        "complexite_optimisee": "Sous-lineaire en pratique",
+        "gain_vitesse": 4.88
+    }
+]

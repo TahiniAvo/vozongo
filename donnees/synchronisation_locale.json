@@ -1,0 +1,28 @@
+{
+    "derniere_synchronisation": "2026-06-02T11:36:46",
+    "neurologues": [
+        {
+            "nom": "Dr RAZAFY Noro",
+            "ville": "Antananarivo",
+            "contact": "034 00 000 01",
+            "disponible": true
+        },
+        {
+            "nom": "Dr RABE Hery",
+            "ville": "Toamasina",
+            "contact": "034 00 000 02",
+            "disponible": true
+        },
+        {
+            "nom": "Dr RAKOTO Jean",
+            "ville": "Mahajanga",
+            "contact": "034 00 000 04",
+            "disponible": true
+        }
+    ],
+    "statistiques_envoyees": {
+        "URGENT": 0,
+        "MODÉRÉ": 0,
+        "STABLE": 0
+    }
+}
